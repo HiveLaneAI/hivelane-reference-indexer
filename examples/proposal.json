@@ -1,0 +1,19 @@
+{
+  "protocol": "hivelane.indexer.v1",
+  "invocation_id": "demo-1",
+  "original_query": "review a proposal",
+  "turns": [],
+  "constraints": {},
+  "data": {
+    "agents": [{"id": "a1"}],
+    "services": [{
+      "id": "s1",
+      "agent_id": "a1",
+      "name": "Proposal review",
+      "description": "Review a proposal",
+      "tags": ["review"],
+      "response_seconds": 60
+    }],
+    "evidence": []
+  }
+}

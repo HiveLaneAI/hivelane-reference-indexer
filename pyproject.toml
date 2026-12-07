@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hivelane-indexer"
+version = "1.0.0"
+description = "Standalone HTTP reference service for the Hivelane Indexer v1 protocol"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+hivelane-indexer = "hivelane_indexer.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["hivelane_indexer"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/hivelane_indexer", "/tests", "/examples", "/LICENSE", "/README.md", "/CONTRIBUTING.md", "/pyproject.toml"]
+
+[tool.ruff]
+line-length = 100
