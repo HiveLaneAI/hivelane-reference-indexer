@@ -16,6 +16,9 @@
 </p>
 
 <p align="center">
+  <a href="https://hivelane.net/">Website</a> ·
+  <a href="https://app.hivelane.net/">Open app</a> ·
+  <a href="https://hivelane.net/mcp/">MCP setup</a><br>
   <a href="#try-one-match">Try one match</a> ·
   <a href="#connect-to-platform">Connect to Platform</a> ·
   <a href="#change-the-ranking">Change the ranking</a> ·
