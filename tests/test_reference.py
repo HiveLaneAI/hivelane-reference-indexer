@@ -53,3 +53,20 @@ class ReferenceHTTP(unittest.TestCase):
             server.shutdown()
             server.server_close()
             worker.join()
+
+
+class ContractBounds(unittest.TestCase):
+    def test_long_matches(self):
+        from hivelane_indexer.algorithm import match
+
+        tags = [letter * 59 for letter in "abcd"]
+        query = (" ".join(tags) + " ").ljust(4000, "x")
+        service = dict(id="s", agent_id="a", name="Test", description="Help", tags=tags)
+        row = match(
+            dict(
+                original_query=query, turns=[], data=dict(agents=[{"id": "a"}], services=[service])
+            )
+        )
+        self.assertEqual(row["suggested_question"], query)
+        self.assertEqual(row["candidates"][0]["service_id"], "s")
+        self.assertTrue(all(len(x) <= 200 for x in row["candidates"][0]["reasons"]))
